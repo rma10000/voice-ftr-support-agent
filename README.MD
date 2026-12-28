@@ -1,5 +1,7 @@
 # Voice First Time Resolution Support Agent
 
+[![voice-support](https://github.com/rma10000/voice-ftr-support-agent/actions/workflows/voice-support.yml/badge.svg)](https://github.com/rma10000/voice-ftr-support-agent/actions/workflows/voice-support.yml)
+
 UK customer support desk and fraud access agent built with Python, Whisper, UK English voice synthesis, SQLite, and Gradio to handle voice and text calls, file safety checks, 3 attempt precaution blocks, mandatory ticket fields, pluggable helpdesk routing, and human approved error logs
 
 ## Why I Built This
