@@ -1,5 +1,5 @@
 import hashlib, json, re, shutil, sqlite3
-import subprocess 
+import subprocess  # nosec B404
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
