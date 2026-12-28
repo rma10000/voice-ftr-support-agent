@@ -40,7 +40,7 @@ Both the offline pytest suite and the local Gradio support console execute compl
 ### Mac and Linux 
 
 ```bash
-git clone https://github.com/rma10000 && cd voice-ftr-support-agent
+git clone https://github.com/rma10000/voice-ftr-support-agent && cd voice-ftr-support-agent
 python3 -m venv .venv && source .venv/bin/activate
 cp .env.example .env
 python -m pip install --upgrade pip && pip install -r requirements.txt
@@ -51,10 +51,21 @@ python support_desk.py
 ### Windows PowerShell 5.1
 
 ```powershell
-git clone https://github.com/rma10000; cd voice-ftr-support-agent
+git clone https://github.com/rma10000/voice-ftr-support-agent; cd voice-ftr-support-agent
 python -m venv .venv; .\.venv\Scripts\Activate.ps1
 Copy-Item .env.example .env
 python -m pip install --upgrade pip; pip install -r requirements.txt
+python -m pytest -v; python -m bandit -r voice fraud_control_access support_desk.py
+python support_desk.py
+```
+(open http://127.0.0.1:7860 in your browser)
+
+### Windows PowerShell 7
+```powershell
+git clone https://github.com/rma10000/voice-ftr-support-agent; cd voice-ftr-support-agent
+python -m venv .venv && .\.venv\Scripts\Activate.ps1
+Copy-Item .env.example .env
+python -m pip install --upgrade pip && pip install -r requirements.txt
 python -m pytest -v; python -m bandit -r voice fraud_control_access support_desk.py
 python support_desk.py
 ```
@@ -73,9 +84,15 @@ source .venv/bin/activate && python support_desk.py
 .\.venv\Scripts\Activate.ps1; python support_desk.py
 ```
 
-### Running Tests and Security Checks Later:
-```powershell
+## Running Tests and Security Checks Later:
+### Powershell 5.1
+```powershell 
 .\.venv\Scripts\Activate.ps1; python -m pytest -v; python -m bandit -r voice fraud_control_access support_desk.py
+```
+
+### Powershell 7+
+```powershell
+.\.venv\Scripts\Activate.ps1 && python -m pytest -v && python -m bandit -r voice fraud_control_access support_desk.py
 ```
 
 ## Engineering Trade-Offs
