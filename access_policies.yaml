@@ -1,0 +1,69 @@
+ftr_rules:
+  max_auto_refund_gbp: 500.00
+  max_failed_attempts: 3
+  fraud_keywords:
+    - "fraud"
+    - "scam"
+    - "stolen"
+    - "hacked"
+    - "breach"
+    - "unauthorised"
+    - "unauthorized"
+  mandatory_fields:
+    refund:
+      - "customer_id"
+      - "order_id"
+      - "amount_gbp"
+    dispute:
+      - "customer_id"
+      - "order_id"
+      - "amount_gbp"
+    status:
+      - "customer_id"
+      - "order_id"
+    account:
+      - "customer_id"
+
+audio:
+  target_lufs: -16.0
+  max_upload_mb: 5
+  allowed_extensions:
+    - ".wav"
+    - ".mp3"
+    - ".ogg"
+    - ".m4a"
+  tts_voice: "en-GB-SoniaNeural"
+  blocked_sha256_hashes: []
+
+gdpr:
+  retention_years: 6
+  pii_patterns:
+    card: "\\b(?:\\d[ -]*?){13,16}\\b"
+    sort_code: "\\b\\d{2}-\\d{2}-\\d{2}\\b"
+    account: "\\b\\d{8}\\b"
+    email: "[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\\.[a-zA-Z0-9-.]+"
+
+seed_data:
+  customers:
+    - customer_id: "CUST-501"
+      full_name: "James Taylor"
+      email: "james@donutshop.co.uk"
+      phone: "07700900111"
+    - customer_id: "CUST-502"
+      full_name: "Sam Cash"
+      email: "sam@hotvaults.co.uk"
+      phone: "07700900222"
+  orders:
+    - order_id: "ORD-101"
+      customer_id: "CUST-501"
+      amount_gbp: 120.00
+      delivery_status: "DELIVERED"
+    - order_id: "ORD-102"
+      customer_id: "CUST-502"
+      amount_gbp: 650.00
+      delivery_status: "DELAYED"
+  faqs:
+    - topic: "refund"
+      answer: "Refunds under GBP 500 auto-process within 24 hours once order ID is verified."
+    - topic: "delivery"
+      answer: "Standard UK tracked delivery takes 2 working days."
